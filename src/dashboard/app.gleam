@@ -276,7 +276,6 @@ fn header(
 
   html.header([attr.class("header")], [
     html.div([attr.class("brand")], [
-      html.div([attr.class("logo")], [html.text("◈")]),
       html.div([attr.class("brand-text")], [
         html.h1([attr.class("title")], [html.text(model.config.title)]),
         html.p([attr.class("subtitle")], [
