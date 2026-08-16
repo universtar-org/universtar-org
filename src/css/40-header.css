@@ -12,8 +12,6 @@
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    backdrop-filter: blur(18px);
-    box-shadow: var(--shadow);
 }
 
 .brand {
@@ -33,15 +31,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: clamp(18px, 2vw, 22px);
-    background: linear-gradient(
-        120deg,
-        #e8edff 10%,
-        var(--green) 55%,
-        var(--blue)
-    );
-    background-clip: text;
-    color: transparent;
+    font-size: clamp(17px, 1.9vw, 21px);
+    font-weight: 600;
+    color: var(--text);
 }
 
 .subtitle {
@@ -49,10 +41,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: clamp(10px, 1vw, 12px);
+    font-size: 13px;
     color: var(--faint);
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
 }
 
 .clock {
@@ -61,13 +51,11 @@
     flex-direction: column;
     align-items: flex-end;
     min-width: 0;
-    padding: 10px clamp(12px, 1.5vw, 18px);
-    border-inline: 1px solid var(--border);
 }
 
 .clock-time {
-    font: 600 clamp(18px, 2vw, 22px) var(--mono);
-    color: var(--green);
+    font: 600 clamp(16px, 1.8vw, 20px) var(--mono);
+    color: var(--text);
     white-space: nowrap;
 }
 
@@ -81,8 +69,10 @@
     grid-area: stats;
     display: grid;
     grid-template-columns: repeat(4, minmax(58px, 1fr));
-    gap: clamp(6px, 1vw, 10px);
+    gap: clamp(10px, 1.5vw, 20px);
     min-width: 0;
+    padding-left: clamp(16px, 2vw, 28px);
+    border-left: 1px solid var(--border);
 }
 
 .stat {
@@ -90,40 +80,23 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 4px;
     min-width: 0;
-    padding: 10px clamp(8px, 1vw, 14px);
-    border-radius: 12px;
-    background: #ffffff08;
-    border: 1px solid var(--border);
 }
 
 .stat-value {
-    font: 700 clamp(18px, 2vw, 22px) / 1 var(--mono);
+    font: 600 clamp(16px, 1.8vw, 20px) / 1 var(--mono);
+    color: var(--text);
 }
 
 .stat-label {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: clamp(8px, 0.8vw, 10px);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-size: 11px;
     color: var(--faint);
     white-space: nowrap;
 }
-
-.stat.online .stat-value {
-    color: var(--green);
-}
-
-.stat.checking .stat-value {
-    color: var(--amber);
-}
-
-.stat.offline .stat-value {
-    color: var(--red);
-}
-
 
 .stat.online .stat-value {
     color: var(--green);

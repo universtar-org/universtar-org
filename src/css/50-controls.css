@@ -14,26 +14,47 @@
 
 .search-icon {
     position: absolute;
-    left: 14px;
+    left: 12px;
     top: 50%;
     transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
     color: var(--faint);
     pointer-events: none;
+}
+
+.search-icon svg {
+    width: 16px;
+    height: 16px;
 }
 
 .search-input {
     width: 100%;
     min-width: 0;
-    padding: 11px 16px 11px 40px;
+    padding: 10px 14px 10px 38px;
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 10px;
     outline: 0;
+    transition:
+        border-color 0.15s,
+        background-color 0.15s;
+}
+
+.search-input::placeholder {
+    color: var(--faint);
+}
+
+.search-input:hover {
+    border-color: var(--border-strong);
 }
 
 .search-input:focus {
-    border-color: var(--hot);
-    box-shadow: 0 0 0 3px #38bdf81f;
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 3px #ffffff12;
+    background: var(--panel-2);
 }
 
 .pills {
@@ -51,29 +72,46 @@
     flex: 0 0 auto;
     padding: 9px 16px;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 10px;
     color: var(--dim);
-    background: #ffffff08;
+    background: transparent;
     white-space: nowrap;
+    transition:
+        border-color 0.15s,
+        background-color 0.15s,
+        color 0.15s;
+}
+
+.pill:hover,
+.refresh:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: var(--panel-2);
 }
 
 .pill.active {
-    color: #04130d;
-    background: linear-gradient(135deg, var(--green), var(--blue));
-    border-color: transparent;
-    font-weight: 600;
+    color: var(--text);
+    background: var(--panel-2);
+    border-color: var(--border-strong);
+    font-weight: 500;
 }
 
 .refresh {
-    margin-left: 0;
-    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--text);
-    background: var(--panel2);
+    background: var(--panel);
+}
+
+.refresh svg {
+    width: 15px;
+    height: 15px;
 }
 
 .pill:focus-visible,
 .refresh:focus-visible,
 .card:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 3px;
+    outline: 2px solid var(--border-strong);
+    outline-offset: 2px;
 }

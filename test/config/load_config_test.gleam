@@ -336,7 +336,8 @@ health_check = true
 
   let assert Ok(config) = result
 
-  assert config.meta.description == "C:\\\\Users\\\\example\nNo escaping required"
+  assert config.meta.description
+    == "C:\\\\Users\\\\example\nNo escaping required"
   assert config.site.timezone == Some("UTC")
 }
 

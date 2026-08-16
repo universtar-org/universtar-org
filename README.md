@@ -20,7 +20,7 @@ GleamDeck turns a simple `config/services.toml` file into a responsive static da
 - Search across service names, descriptions, and categories
 - Category-based filtering
 - Online, offline, and checking status summaries
-- Responsive glass-style interface
+- Responsive flat, minimal dark interface
 - Live local clock and refresh timestamps
 - Reduced-motion accessibility support
 - Bundled into a single minified browser ESM file

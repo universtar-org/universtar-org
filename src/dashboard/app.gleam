@@ -19,6 +19,7 @@ import lustre/attribute as attr
 import lustre/effect.{type Effect}
 import lustre/element.{type Element}
 import lustre/element/html
+import lustre/element/svg
 import lustre/event
 
 pub type LoadState {
@@ -245,9 +246,7 @@ fn services_content(
           attr.class("grid"),
           attr.attribute("aria-label", "services"),
         ],
-        list.index_map(visible, fn(item, index) {
-          render_card(item, index, health_enabled)
-        }),
+        list.map(visible, fn(item) { render_card(item, health_enabled) }),
       )
   }
 }
@@ -335,7 +334,7 @@ fn controls(
 ) -> Element(Msg) {
   html.div([attr.class("controls")], [
     html.div([attr.class("search")], [
-      html.span([attr.class("search-icon")], [html.text("⌕")]),
+      html.span([attr.class("search-icon")], [search_icon()]),
       html.input([
         attr.type_("search"),
         attr.placeholder("search services…"),
@@ -369,9 +368,54 @@ fn refresh_button(health_enabled: Bool) -> Element(Msg) {
           event.on_click(RefreshAll),
           attr.title("Re-check all services"),
         ],
-        [html.text("↻ Refresh")],
+        [refresh_icon(), html.text("Refresh")],
       )
   }
+}
+
+fn search_icon() -> Element(Msg) {
+  svg.svg(
+    [
+      attr.attribute("viewBox", "0 0 24 24"),
+      attr.attribute("fill", "none"),
+      attr.attribute("stroke", "currentColor"),
+      attr.attribute("stroke-width", "2"),
+      attr.attribute("stroke-linecap", "round"),
+      attr.attribute("stroke-linejoin", "round"),
+    ],
+    [
+      svg.circle([
+        attr.attribute("cx", "11"),
+        attr.attribute("cy", "11"),
+        attr.attribute("r", "8"),
+      ]),
+      svg.line([
+        attr.attribute("x1", "21"),
+        attr.attribute("y1", "21"),
+        attr.attribute("x2", "16.65"),
+        attr.attribute("y2", "16.65"),
+      ]),
+    ],
+  )
+}
+
+fn refresh_icon() -> Element(Msg) {
+  svg.svg(
+    [
+      attr.attribute("viewBox", "0 0 24 24"),
+      attr.attribute("fill", "none"),
+      attr.attribute("stroke", "currentColor"),
+      attr.attribute("stroke-width", "2"),
+      attr.attribute("stroke-linecap", "round"),
+      attr.attribute("stroke-linejoin", "round"),
+    ],
+    [
+      svg.path([
+        attr.attribute("d", "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"),
+      ]),
+      svg.path([attr.attribute("d", "M21 3v5h-5")]),
+    ],
+  )
 }
 
 fn pill(active: Bool, label: String, msg: Msg) -> Element(Msg) {
@@ -456,11 +500,7 @@ fn card_class(item: Service, health_enabled: Bool) -> String {
   }
 }
 
-fn render_card(
-  item: Service,
-  index: Int,
-  health_enabled: Bool,
-) -> Element(Msg) {
+fn render_card(item: Service, health_enabled: Bool) -> Element(Msg) {
   let config = item.config
 
   html.a(
@@ -469,10 +509,8 @@ fn render_card(
       attr.href(config.url),
       attr.target("_blank"),
       attr.rel("noopener noreferrer"),
-      attr.style("animation-delay", int.to_string(index * 35) <> "ms"),
     ],
     [
-      html.div([attr.class("card-glow")], []),
       html.div([attr.class("card-top")], [
         render_service_icon(config.icon, config.name),
         render_card_status(item, health_enabled),
@@ -524,12 +562,7 @@ fn footer(model: Model, health_enabled: Bool) -> Element(Msg) {
 }
 
 fn animated_background() -> Element(Msg) {
-  html.div([attr.class("bg"), attr.attribute("aria-hidden", "true")], [
-    html.div([attr.class("blob blob-1")], []),
-    html.div([attr.class("blob blob-2")], []),
-    html.div([attr.class("blob blob-3")], []),
-    html.div([attr.class("grid-overlay")], []),
-  ])
+  html.div([attr.class("bg"), attr.attribute("aria-hidden", "true")], [])
 }
 
 fn count_of(counts: Dict(Status, Int), status: Status) -> Int {

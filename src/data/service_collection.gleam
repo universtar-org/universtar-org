@@ -61,7 +61,10 @@ pub fn filter(
     let matches_text =
       normalized_query == ""
       || contains_case_insensitive(config.name, normalized_query)
-      || optional_contains_case_insensitive(config.description, normalized_query)
+      || optional_contains_case_insensitive(
+        config.description,
+        normalized_query,
+      )
       || optional_contains_case_insensitive(config.category, normalized_query)
       || contains_case_insensitive(config.url, normalized_query)
 

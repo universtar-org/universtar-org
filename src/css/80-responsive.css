@@ -7,13 +7,10 @@
             "stats stats";
     }
 
-    .clock {
-        border-inline-start: 1px solid var(--border);
-        border-inline-end: 0;
-    }
-
     .stats {
         padding-top: 16px;
+        padding-left: 0;
+        border-left: 0;
         border-top: 1px solid var(--border);
     }
 
@@ -50,16 +47,12 @@
 
     .clock {
         align-items: flex-start;
-        padding-inline: 0;
-        padding-block: 14px;
-        border-inline: 0;
-        border-block: 1px solid var(--border);
     }
 
     .stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding-top: 0;
-        border-top: 0;
+        padding-top: 14px;
+        gap: 14px;
     }
 
     .controls {
@@ -88,17 +81,10 @@
 
     .header {
         padding: 16px;
-        border-radius: 15px;
     }
 
     .brand {
         align-items: flex-start;
-    }
-
-    .logo {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
     }
 
     .title {
@@ -113,15 +99,7 @@
     }
 
     .stats {
-        gap: 8px;
-    }
-
-    .stat {
-        padding: 10px 6px;
-    }
-
-    .stat-label {
-        letter-spacing: 0.06em;
+        gap: 10px;
     }
 
     .grid {
@@ -132,7 +110,6 @@
     .card {
         min-height: 190px;
         padding: 17px;
-        border-radius: 15px;
     }
 
     .pills {
@@ -148,39 +125,20 @@
     }
 
     .clock-time {
-        font-size: 18px;
-    }
-
-    .card-status {
-        padding-inline: 8px;
-        letter-spacing: 0.06em;
+        font-size: 17px;
     }
 }
 
 /* Respect the user's reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-    .blob,
-    .card {
-        animation: none;
-    }
-
-    .card {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-    .card-glow {
-        transition: none;
-    }
-}
-
-/* Provide a more opaque background when backdrop-filter is unsupported */
-@supports not (backdrop-filter: blur(18px)) {
-    .header,
     .card,
-    .notice,
-    .search-input {
-        background: rgba(18, 26, 46, 0.94);
+    .search-input,
+    .pill,
+    .refresh {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
     }
 }

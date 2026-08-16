@@ -16,7 +16,7 @@ The core functionality of GleamDeck is complete, providing a lightweight, static
 - [x] Category-based filtering pills
 - [x] Live local clock and refresh timestamps
 - [x] CSS minification and inlining, bundled into a pure static ESM output
-- [x] Responsive glass-style UI with accessibility support
+- [x] Responsive flat, minimal dark UI with accessibility support
 
 ## v0.2.0 - Configuration System Refactor
 
