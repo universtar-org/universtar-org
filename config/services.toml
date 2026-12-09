@@ -1,124 +1,15 @@
 [[service]]
-id = "gleamdeck"
-name = "GleamDeck"
-url = "https://github.com/atp-gh/gleamdeck"
-health_url = "https://github.com/atp-gh/gleamdeck"
-icon = "icons/gleamdeck.png"
-description = "A lightweight, configuration-driven dashboard for self-hosted services, built with gleam and lustre."
-category = "Project"
-port = 0
+id = "misskey"
+name = "Misskey"
+url = "https://misskey.universtar.org"
+health_url = "https://misskey.universtar.org"
+icon = "https://avatars-githubusercontent-webp.webp.se/u/81036415"
+description = "A completely free and open interplanetary-microblogging platform"
 
 [[service]]
-id = "jellyfin"
-name = "Jellyfin"
-url = "https://jellyfin.org"
-health_url = "https://github.com/jellyfin/jellyfin"
-icon = "🎬"
-description = "Streaming media server for movies, shows and music."
-category = "Media"
-port = 8096
-
-[[service]]
-id = "navidrome"
-name = "Navidrome"
-url = "https://www.navidrome.org/"
-health_url = "https://github.com/navidrome/navidrome"
-icon = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/navidrome.webp"
-description = "Self-hosted music streaming with Subsonic API."
-category = "Media"
-port = 4533
-
-[[service]]
-id = "komga"
-name = "Komga"
-url = "https://komga.org/"
-health_url = "https://github.com/gotson/komga"
-icon = "sh:komga"
-description = "Manga, comics and ebook library server."
-category = "Media"
-port = 25600
-
-[[service]]
-id = "vaultwarden"
-name = "Vaultwarden"
-url = "https://www.vaultwarden.net"
-health_url = "https://github.com/dani-garcia/vaultwarden"
-icon = "si:vaultwarden"
-description = "Lightweight Bitwarden-compatible password manager."
-category = "Productivity"
-port = 8222
-
-[[service]]
-id = "paperless"
-name = "Paperless-ngx"
-url = "https://docs.paperless-ngx.com"
-health_url = "https://github.com/paperless-ngx/paperless-ngx"
-icon = "hl:paperless-ngx"
-description = "Scan, index and archive all your documents."
-category = "Productivity"
-port = 8000
-
-[[service]]
-id = "vikunja"
-name = "Vikunja"
-url = "https://vikunja.io"
-health_url = "https://github.com/go-vikunja/vikunja"
-icon = "mdi:server"
-description = "The to-do app to organize your life."
-category = "Productivity"
-port = 3456
-
-[[service]]
-id = "forgejo"
-name = "forgejo"
-url = "https://forgejo.org"
-health_url = "https://github.com/forgejo/forgejo"
-icon = "sh:forgejo"
-description = "Self-hosted Git service with CI and packages."
-category = "Development"
-port = 3000
-
-[[service]]
-id = "woodpecker"
-name = "Woodpecker CI"
-url = "https://woodpecker-ci.org"
-health_url = "https://github.com/woodpecker-ci/woodpecker"
-icon = "sh:woodpecker-ci"
-description = "CI/CD server backed by your Git repositories."
-category = "Development"
-port = 8000
-
-[[service]]
-id = "forgejo-runner"
-name = "Forgejo Runner"
-url = "https://forgejo.org/docs/latest/admin/actions/"
-health_url = "https://github.com/forgejo/runner"
-icon = "sh:forgejo"
-description = "Action runner for Forgejo and Gitea pipelines."
-category = "Development"
-port = 9000
-
-[[service]]
-id = "pihole"
-name = "Pi-hole"
-url = "https://pi-hole.net"
-health_url = "https://github.com/pi-hole/pi-hole"
-icon = "sh:pi-hole"
-description = "Network-wide ad blocking DNS sinkhole."
-category = "Infrastructure"
-port = 80
-
-[[service]]
-id = "adguard"
-name = "AdGuard Home"
-url = "https://adguard.com/en/welcome.html"
-health_url = "https://github.com/AdguardTeam/AdGuardHome"
-icon = "sh:adguard-home"
-description = "DNS server with ad and tracker blocking."
-category = "Infrastructure"
-port = 3000
-
-[[service]]
-id = "test"
-name = "Test minimum configuration"
-url = "https://github.com/atp-gh/gleamdeck"
+id = "matrix"
+name = "Matrix"
+url = "https://web.universtar.org"
+health_url = "https://matrix.universtar.org"
+icon = "https://avatars-githubusercontent-webp.webp.se/u/8418310"
+description = "A new basis for open, interoperable, decentralised real-time communication"
